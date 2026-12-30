@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
 from stamp_engine import stamp_context
+from report_search import search_reports
 
 
 class StampHandler(BaseHTTPRequestHandler):
@@ -19,6 +20,32 @@ class StampHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         request = urlsplit(self.path)
+        if request.path == "/reports":
+            params = parse_qs(
+                request.query, keep_blank_values=True
+            )
+            queries = params.get("q", [])
+            limits = params.get("limit", ["10"])
+
+            if (
+                len(queries) != 1
+                or not queries[0].strip()
+                or len(queries[0]) > 240
+                or len(limits) != 1
+                or limits[0] not in [str(i) for i in range(1, 21)]
+            ):
+                self.send_json(400, {"error": "Invalid search parameters"})
+                return
+
+            try:
+                result = search_reports(queries[0], int(limits[0]))
+            except (OSError, ValueError):
+                self.send_json(503, {"error": "Report source unavailable"})
+                return
+
+            self.send_json(200, result)
+            return
+
         if request.path != "/stamp":
             self.send_json(404, {"error": "Route not found"})
             return

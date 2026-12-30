@@ -5,7 +5,7 @@
       "name": "agroceans",
       "front_man": "agroceans_stamp",
       "hocon": "./agroceans.network.json",
-      "description": "Find the AGRO Stamp for a published AgroCeans report."
+      "description": "Search published environmental reports and verify AGRO Stamps."
     }
   ],
   "llm_router": {
@@ -17,7 +17,8 @@
     "version": 1,
     "module": "./site-actions.js",
     "agentTools": [
-      "get_report_stamp"
+      "get_report_stamp",
+      "search_published_reports"
     ]
   }
 }

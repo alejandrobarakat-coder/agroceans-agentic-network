@@ -1,14 +1,16 @@
 {
   "metadata": {
-    "description": "Read the AGRO Stamp and evidence hash of a published AgroCeans report.",
+    "description": "Explore verified environmental reports and AGRO Stamps.",
     "sample_queries": [
-      "Find the AGRO Stamp for the Canek Beach report."
+      "Find the Canek Beach cleanup report.",
+      "Show published environmental reports from Tulum.",
+      "Find the AGRO Stamp for Canek Beach."
     ]
   },
   "llm_config": {
     "model_name": "alibaba/qwen3.8-flash"
   },
-  "max_steps": 4,
+  "max_steps": 6,
   "tools": [
     {
       "name": "agroceans_stamp",
@@ -27,14 +29,19 @@
           ]
         }
       },
-      "instructions": "Use website_get_report_stamp to read the published report. If the user asks for Canek Beach, use folio impact:mastodon-117543450677947796:63bd7579826e971f93543ae768be9de1. For any other report, ask for its exact folio when needed. Report the title, TXID and AgroLand link returned by the tool. If there is no Stamp in the response, report that the record has no TXID. Use the returned values as the source of truth.",
+      "instructions": "Use website_search_published_reports to find real reports by short place names or keywords. For an exact folio, or to inspect a selected report, use website_get_report_stamp. Use only values returned by these tools. Never invent volunteer counts, waste weights or transaction IDs. Explain when a field is unavailable or no results are found. Provide AgroLand transaction links when available. Distinguish a verified report hash from independent blockchain verification.",
       "tools": [
-        "website_get_report_stamp"
+        "website_get_report_stamp",
+        "website_search_published_reports"
       ]
     },
     {
       "name": "website_get_report_stamp",
       "toolbox": "website_get_report_stamp"
+    },
+    {
+      "name": "website_search_published_reports",
+      "toolbox": "website_search_published_reports"
     }
   ]
 }
