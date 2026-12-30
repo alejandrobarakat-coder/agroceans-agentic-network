@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "description": "Read the AGRO Stamp and evidence hash of a published AgroCeans report.",
+    "sample_queries": [
+      "Find the AGRO Stamp for the Canek Beach report."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "agroceans_stamp",
+      "function": {
+        "description": "Find the AGRO Stamp for an AgroCeans report.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The user's question."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Use website_get_report_stamp to read the published report. If the user asks for Canek Beach, use folio impact:mastodon-117543450677947796:63bd7579826e971f93543ae768be9de1. For any other report, ask for its exact folio when needed. Report the title, TXID and AgroLand link returned by the tool. If there is no Stamp in the response, report that the record has no TXID. Use the returned values as the source of truth.",
+      "tools": [
+        "website_get_report_stamp"
+      ]
+    },
+    {
+      "name": "website_get_report_stamp",
+      "toolbox": "website_get_report_stamp"
+    }
+  ]
+}

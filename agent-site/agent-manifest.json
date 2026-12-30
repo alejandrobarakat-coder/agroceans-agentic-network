@@ -1,0 +1,23 @@
+{
+  "brand": "AgroCeans \u00b7 AGRO Stamp",
+  "networks": [
+    {
+      "name": "agroceans",
+      "front_man": "agroceans_stamp",
+      "hocon": "./agroceans.network.json",
+      "description": "Find the AGRO Stamp for a published AgroCeans report."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_report_stamp"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroCeans · AGRO Stamp</title>
+<body style="font-family:system-ui;max-width:850px;margin:2rem auto;padding:0 1rem">
+  <h1>AgroCeans · AGRO Stamp</h1>
+  <p>Try: “Find the AGRO Stamp for the Canek Beach report.”</p>
+  <p id="status" role="status">Loading the agent…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div data-ns-slot="agents"></div>
+    <details open>
+      <summary>AI model settings</summary>
+      <div data-ns-slot="settings"></div>
+    </details>
+    <div data-ns-slot="chat"></div>
+  </div>
+  <script type="module">
+    import { boot } from "./runtime/index.js";
+    const status = document.querySelector("#status");
+    try {
+      await boot("#agent-app", {
+        originUrl: new URL("./", location.href).href,
+        sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", location.href).href,
+      });
+      status.textContent = "Agent loaded. Ask about the Canek Beach Stamp.";
+    } catch (error) {
+      status.textContent = `Agent failed to load: ${error.message}`;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
